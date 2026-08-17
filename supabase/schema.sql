@@ -6,7 +6,7 @@
 create table if not exists public.books (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users (id) on delete cascade,
-  title text not null,
+  title  unique text not null,
   author text not null,
   genre text,
   total_pages integer not null check (total_pages > 0),

@@ -97,3 +97,24 @@ So: pick "To Read" → no progress field at all. Pick "In Progress" → current-
 The star rating specifically needs `Controller` instead of plain `register()` because it's a custom component (a row of clickable SVGs), not a native `<input>` — `register()` only knows how to wire up native form elements.
 
 **Validation backs this up server-side of the form** — `editBookSchema` in `lib/validation/book-schema.ts` has two `.refine()` rules that fire regardless of what's currently visible: `current_page` can never exceed `total_pages`, and if `status === "finished"`, `rating` must be ≥ 1. So even if someone scripted a submit bypassing the UI, the schema still rejects an invalid combination.
+
+Here’s a more professional version you can include in your submission/README:
+
+### Database Design & Data Integration
+
+For better data integrity, I have made the **`title` field in the `books` table unique**. This prevents users from adding the same book title multiple times and helps maintain consistent data.
+
+Since **Supabase Authentication** manages the user sign-up and authentication data, there is no need to manually create a separate user authentication table.
+
+For the **`books` table**, there are two ways to create the database structure:
+
+1. **Using the Supabase Table Editor** – You can manually create the table and define its columns and fields through the Supabase dashboard.
+2. **Using SQL** – The table can also be created by running a SQL schema file, which is useful for keeping the database structure version-controlled and making setup easier.
+
+For reference, I have included the SQL schema file in the project:
+
+```text
+supabase/schema.sql
+```
+
+The schema file contains the required table definitions, constraints, and other database configurations needed for the project.
